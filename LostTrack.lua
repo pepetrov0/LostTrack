@@ -1,7 +1,8 @@
 --[[ Lost Track - automatic hunter tracking for WotLK 3.3.5
      While in combat, keeps the hunter's tracking on the target's creature
      type: target a beast and Track Beasts goes up, target a humanoid and
-     Track Humanoids replaces it. Tracking is never touched out of combat.
+     Track Humanoids replaces it. Tracking is never touched out of combat, except in instances,
+     where every target is tracked at all times and nothing is cleared on combat end.
      Losing the target in combat, or combat ending, turns tracking off
      entirely (no previous tracking is restored).
 
@@ -16,6 +17,7 @@ local ADDON_NAME = ...
 local _, MY_CLASS = UnitClass("player") -- never changes, so looked up once
 local db
 local engaged -- Lost Track is controlling tracking for this combat
+local inCombat -- set from events: UnitAffectingCombat is still false when PLAYER_REGEN_DISABLED fires
 
 ---------------------------------------------------------------------------
 -- Logging
@@ -72,7 +74,7 @@ end
 -- combat tracking belongs to the player and is never touched.
 local function Update()
 	if not db or not db.enabled or MY_CLASS ~= "HUNTER" then return end
-	if not UnitAffectingCombat("player") then return end
+	if not inCombat and not IsInInstance() then return end
 	engaged = true
 
 	local index
@@ -102,7 +104,7 @@ local function Status()
 	end
 	local index = CurrentTracking()
 	local name = index and GetTrackingInfo(index) or "off"
-	local when = UnitAffectingCombat("player") and "in combat" or "out of combat"
+	local when = IsInInstance() and "in instance" or inCombat and "in combat" or "out of combat"
 	if not UnitExists("target") then
 		Log(string.format("Lost Track is %s (%s). No target; tracking is %s.", state, when, name))
 	else
@@ -167,8 +169,14 @@ frame:SetScript("OnEvent", function(self, event, arg1)
 		return
 	end
 	-- combat over: tracking off, nothing restored
+	if event == "PLAYER_REGEN_DISABLED" then
+		inCombat = true
+	elseif event == "PLAYER_ENTERING_WORLD" then
+		inCombat = UnitAffectingCombat("player")
+	end
 	if event == "PLAYER_REGEN_ENABLED" then
-		if engaged then
+		inCombat = false
+		if engaged and not IsInInstance() then
 			engaged = false
 			if db and db.enabled and MY_CLASS == "HUNTER" then
 				ClearTracking()

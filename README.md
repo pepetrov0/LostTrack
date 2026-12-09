@@ -7,7 +7,7 @@
 
 Tracking that follows your target, automatically.
 
-**Lost Track** is a tiny World of Warcraft (WotLK 3.3.5) addon for hunters. While you are in combat it keeps your tracking on the target's creature type: target a beast and it switches to **Track Beasts**, target a humanoid and **Track Humanoids** takes over. Drop the target or leave combat and tracking is turned off entirely. Out of combat it never touches your tracking.
+**Lost Track** is a tiny World of Warcraft (WotLK 3.3.5) addon for hunters. While you are in combat it keeps your tracking on the target's creature type: target a beast and it switches to **Track Beasts**, target a humanoid and **Track Humanoids** takes over. Drop the target or leave combat and tracking is turned off entirely. Out of combat it never touches your tracking, except in instances (dungeons, raids, battlegrounds, arenas), where every target is tracked at all times.
 
 ## Features
 
@@ -79,7 +79,7 @@ Yes. `/lt off` disables it for that character.
 No — settings are saved per character (in the `WTF` folder), in `LostTrackDB`.
 
 **Will it turn off Find Herbs / Find Minerals?**
-Only in combat. Enter combat and tracking follows your target; leave combat and tracking is turned off. It never restores whatever you had before, so re-enable Find Herbs / Find Minerals yourself after the fight. Out of combat it never touches tracking.
+Only in combat. Enter combat and tracking follows your target; leave combat and tracking is turned off. It never restores whatever you had before, so re-enable Find Herbs / Find Minerals yourself after the fight. Out of combat it never touches tracking. Exception: inside instances every target is tracked, in or out of combat, and tracking is not cleared when combat ends.
 
 **Does it work on non-English clients?**
 The match relies on the client's tracking name containing the creature type's name. That works on English clients; other locales may name the two differently, in which case Lost Track leaves tracking alone rather than guessing.
