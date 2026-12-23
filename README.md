@@ -86,3 +86,7 @@ The match relies on the client's tracking name containing the creature type's na
 
 **I'm not a hunter — why is this addon loaded?**
 It does nothing on other classes and says so on load. Disable it in the AddOns list if you prefer it out of the way.
+
+## License
+
+[MIT](LICENSE)
